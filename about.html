@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function(){try{var t=localStorage.getItem('chargeua-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();
+  </script>
+  <title>Про мережу ChargeUA — Інфраструктура, енергонезалежність та FAQ</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/Logo.svg">
+  <link rel="canonical" href="https://chargeua-selfwork.vercel.app/about.html">
+  <meta name="description" content="Історія та місія мережі швидкісних електрозарядок ChargeUA: 480+ станцій у 24 областях, робота від генераторів у блекаути, галерея хабів та часті запитання.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ChargeUA">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Про мережу ChargeUA — Інфраструктура та енергонезалежність">
+  <meta property="og:description" content="Як влаштовані флагманські хаби 240 кВт із сонячними навісами й резервними генераторами по всій Україні.">
+  <meta property="og:url" content="https://chargeua-selfwork.vercel.app/about.html">
+  <meta property="og:image" content="https://chargeua-selfwork.vercel.app/assets/images/og-chargeua.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#005EC9">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tailwind.min.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"></noscript>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&amp;subset=cyrillic" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&amp;subset=cyrillic"></noscript>
+
+  <style>
+    @font-face {
+      font-family: 'Font Awesome 6 Free';
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+      src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Font Awesome 6 Brands';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-brands-400.woff2') format('woff2');
+    }
+    .fa-solid, .fa-brands { display: inline-block; font-style: normal; font-variant: normal; text-rendering: auto; line-height: 1; }
+    .fa-solid { font-family: 'Font Awesome 6 Free'; font-weight: 900; }
+    .fa-brands { font-family: 'Font Awesome 6 Brands'; font-weight: 400; }
+    .fa-house::before { content: "\f015"; }
+    .fa-charging-station::before { content: "\f5e7"; }
+    .fa-circle-info::before { content: "\f05a"; }
+    .fa-headset::before { content: "\f590"; }
+    .fa-file-code::before { content: "\f1c9"; }
+    .fa-map-location-dot::before { content: "\f5a0"; }
+    .fa-moon::before { content: "\f186"; }
+    .fa-sun::before { content: "\f185"; }
+    .fa-bars::before { content: "\f0c9"; }
+    .fa-xmark::before { content: "\f00d"; }
+    .fa-chevron-down::before { content: "\f078"; }
+    .fa-phone::before { content: "\f095"; }
+    .fa-envelope::before { content: "\f0e0"; }
+    .fa-telegram::before { content: "\f2c6"; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased transition-colors">
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+  <!-- ШАПКА САЙТУ -->
+  <header class="site-header bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="ChargeUA — на головну">
+        <img src="assets/images/Logo.svg" alt="ChargeUA Logo" class="logo__img" width="36" height="36">
+        <span class="logo__text">ChargeUA</span>
+      </a>
+
+      <button class="burger-btn" id="burger-btn" type="button" aria-label="Відкрити меню навігації" aria-expanded="false" aria-controls="site-nav">
+        <span class="burger-icon" aria-hidden="true">
+          <i class="fa-solid fa-bars burger-icon-bars"></i>
+          <i class="fa-solid fa-xmark burger-icon-close"></i>
+        </span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Головна навігація">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Головна</a></li>
+          <li><a class="nav__link" href="catalog.html"><i class="fa-solid fa-charging-station" aria-hidden="true"></i>Каталог</a></li>
+          <li><a class="nav__link" href="about.html" aria-current="page"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Про нас</a></li>
+          <li><a class="nav__link" href="contacts.html"><i class="fa-solid fa-headset" aria-hidden="true"></i>Контакти</a></li>
+          <li><a class="nav__link" href="#timeline"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Історія</a></li>
+          <li><a class="nav__link" href="#faq"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>FAQ</a></li>
+        </ul>
+        <div class="site-header__actions nav-mobile-actions">
+          <button type="button" class="theme-toggle-btn w-full" data-theme-toggle aria-pressed="false" aria-label="Увімкнути темну тему">
+            <i class="fa-solid fa-moon" data-theme-icon aria-hidden="true"></i>
+            <span data-theme-label>Темна тема</span>
+          </button>
+          <a class="btn btn--primary" href="catalog.html"><i class="fa-solid fa-charging-station" aria-hidden="true"></i>До каталогу</a>
+        </div>
+      </nav>
+
+      <div class="site-header__actions header-desktop-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Увімкнути темну тему">
+          <i class="fa-solid fa-moon" data-theme-icon aria-hidden="true"></i>
+          <span data-theme-label>Темна</span>
+        </button>
+        <a class="btn btn--primary" href="catalog.html"><i class="fa-solid fa-charging-station" aria-hidden="true"></i>До каталогу</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO ПРО НАС -->
+    <section class="py-12 sm:py-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+      <div class="container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              Енергетична стійкість • Зроблено в Україні
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
+              Будуємо зарядну інфраструктуру, яка працює навіть у блекаути
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              ChargeUA об’єднує швидкісні DC-станції, резервні дизель-генератори, сонячні навіси та систему прозорого моніторингу портів у реальному часі. Водій завжди знає, де є вільний конектор і скільки коштуватиме сесія.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <strong class="block text-2xl font-extrabold text-blue-700 dark:text-sky-400">480+</strong>
+                <span class="text-xs text-slate-600 dark:text-slate-400">Станцій у мережі</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <strong class="block text-2xl font-extrabold text-blue-700 dark:text-sky-400">24</strong>
+                <span class="text-xs text-slate-600 dark:text-slate-400">Області України</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <strong class="block text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">99.4%</strong>
+                <span class="text-xs text-slate-600 dark:text-slate-400">Uptime хабів</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <strong class="block text-2xl font-extrabold text-amber-600 dark:text-amber-400">240 кВт</strong>
+                <span class="text-xs text-slate-600 dark:text-slate-400">Пікова потужність</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg bg-slate-900">
+              <img
+                src="assets/images/ai-hub-night.webp"
+                alt="Нічний флагманський хаб ChargeUA 240 кВт із сонячним навісом та зоною очікування"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+                class="w-full h-auto object-cover aspect-video"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ІСТОРІЯ ТА ЕТАПИ РОЗВИТКУ (З DATA.JSON) -->
+    <section id="timeline" class="py-12 bg-slate-50 dark:bg-slate-950" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">Хронологія розвитку</span>
+          <h2 id="timeline-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            Як зростала мережа ChargeUA (2023–2026)
+          </h2>
+        </div>
+        <div id="about-timeline" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ ІНФРАСТРУКТУРИ (FANCYBOX V5) -->
+    <section class="py-12 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800" aria-labelledby="about-gallery-heading">
+      <div class="container">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">Фотозвіт локацій</span>
+          <h2 id="about-gallery-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            Архітектура наших зарядних хабів
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <a href="assets/images/ai-hub-night.webp" data-fancybox="about-gallery" data-caption="Нічний хаб Ultra-DC 240 кВт із сонячним дахом" class="group rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 block">
+            <img src="assets/images/ai-hub-night.webp" alt="Нічний хаб Ultra-DC" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="p-4">
+              <strong class="block text-sm font-bold text-slate-900 dark:text-white">Флагманський нічний хаб 240 кВт</strong>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Сонячний навіс + лаунж-зона</span>
+            </div>
+          </a>
+
+          <a href="assets/images/ai-catalog-hero.webp" data-fancybox="about-gallery" data-caption="Магістральна станція в Карпатському напрямку" class="group rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 block">
+            <img src="assets/images/ai-catalog-hero.webp" alt="Карпатський зарядний термінал" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="p-4">
+              <strong class="block text-sm font-bold text-slate-900 dark:text-white">Коридор М-06 (Карпати)</strong>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Швидкісні термінали CCS2 / CHAdeMO</span>
+            </div>
+          </a>
+
+          <a href="assets/images/gallery_blackout_backup.jpg" data-fancybox="about-gallery" data-caption="Автономні дизель-генератори для стабільної роботи у блекаути" class="group rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 block">
+            <img src="assets/images/gallery_blackout_backup.jpg" alt="Резервне живлення у блекаут" width="1280" height="720" loading="lazy" class="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="p-4">
+              <strong class="block text-sm font-bold text-slate-900 dark:text-white">Резервне живлення 300 кВт</strong>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Робота під час відключень мережі</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ АКОРДЕОН (З DATA.JSON) -->
+    <section id="faq" class="py-12 bg-slate-50 dark:bg-slate-950" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="max-w-3xl mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">База знань</span>
+          <h2 id="faq-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            Часті запитання водіїв та партнерів
+          </h2>
+        </div>
+        <div id="faq-list" class="space-y-3 max-w-4xl"></div>
+      </div>
+    </section>
+
+    <!-- ПРАВОВІ ПОЛОЖЕННЯ ТА SLA -->
+    <section id="legal" class="py-12 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800" aria-labelledby="legal-heading">
+      <div class="container">
+        <h2 id="legal-heading" class="text-2xl font-extrabold text-slate-900 dark:text-white mb-6">
+          Умови сервісу та політика конфіденційності
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-6">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Умови надання послуг та SLA</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Оплата здійснюється виключно за фактично передані кіловат-години з точністю до 0.01 кВт·год. У разі технічного збою під час активної сесії підтримка повертає кошти на баланс протягом 15 хвилин після перевірки телеметрії станції.
+            </p>
+          </article>
+          <article id="privacy" class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-6">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Політика конфіденційності</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              У межах навчального MVP-прототипу налаштування теми оформлення та обрані зупинки маршруту зберігаються локально в <code class="text-xs px-1 rounded bg-slate-200 dark:bg-slate-700">localStorage</code> браузера користувача і не передаються стороннім трекерам чи комерційним базам.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="site-footer__columns">
+        <section aria-labelledby="footer-about">
+          <a class="logo logo--footer" href="index.html" aria-label="ChargeUA — на головну">
+            <img src="assets/images/Logo-white.svg" alt="ChargeUA Logo" class="logo__img" width="38" height="38">
+            <span class="logo__text">ChargeUA</span>
+          </a>
+          <h2 class="visually-hidden" id="footer-about">Про ChargeUA</h2>
+          <p class="site-footer__desc">Національний агрегатор та веб-помічник зарядної інфраструктури України.<br>Швидкий пошук та моніторинг станцій у блекаути.</p>
+        </section>
+        <nav aria-label="Швидкі посилання">
+          <h2 class="site-footer__title">Сторінки MVP</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Головна сторінка</a></li>
+            <li><a href="catalog.html">Каталог станцій і маршрути</a></li>
+            <li><a href="about.html">Про мережу та FAQ</a></li>
+            <li><a href="contacts.html">Контакти та підтримка</a></li>
+            <li><a href="selfwork-report.html">Підсумковий веб-звіт</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-legal">
+          <h2 class="site-footer__title" id="footer-legal">Інформація та тарифи</h2>
+          <ul class="site-footer__list">
+            <li><a href="about.html#legal">Умови надання послуг</a></li>
+            <li><a href="about.html#privacy">Політика конфіденційності</a></li>
+            <li><a href="catalog.html#tariffs">Тарифи та Green Night</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="footer-contacts">
+          <h2 class="site-footer__title" id="footer-contacts">Цілодобова підтримка</h2>
+          <address>
+            <ul class="site-footer__list">
+              <li><a href="tel:+380800300400"><i class="fa-solid fa-phone" aria-hidden="true"></i>0 800 300 400</a></li>
+              <li><a href="mailto:support@chargeua.ua"><i class="fa-solid fa-envelope" aria-hidden="true"></i>support@chargeua.ua</a></li>
+              <li><span><i class="fa-brands fa-telegram" aria-hidden="true"></i>Telegram: @chargeua_support</span></li>
+            </ul>
+          </address>
+        </section>
+      </div>
+      <p class="site-footer__copy">© 2026 ChargeUA. Усі права захищено. Студентський навчальний проєкт (НУ «Львівська політехніка», кафедра САПР, студент Лемішка А.А., гр. ПП-24).</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/about-faq.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof Fancybox !== 'undefined') {
+        Fancybox.bind('[data-fancybox="about-gallery"]', {});
+      }
+    });
+  </script>
+</body>
+</html>

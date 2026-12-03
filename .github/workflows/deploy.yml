@@ -1,0 +1,72 @@
+name: CI/CD Production Deploy
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  qa-audit:
+    name: Quality Gate (JS Syntax, JSON, SEO, Dark Mode & Security Checks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate JavaScript Modules Syntax
+        run: |
+          for file in js/*.js; do
+            echo "Checking $file..."
+            node --check "$file"
+          done
+
+      - name: Validate JSON Mock Datasets
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('assets/data/data.json', 'utf8')); JSON.parse(require('fs').readFileSync('assets/data/stations.json', 'utf8')); console.log('JSON datasets valid.');"
+
+      - name: Verify 4-Page Structure, SEO, Open Graph & Security Standards
+        run: |
+          for page in index.html catalog.html about.html contacts.html selfwork-report.html; do
+            test -f "$page"
+            grep -q 'rel="canonical"' "$page"
+            grep -q 'meta name="description"' "$page"
+            grep -q 'property="og:title"' "$page"
+            grep -q 'property="og:image"' "$page"
+          done
+          test -f robots.txt
+          test -f sitemap.xml
+          grep -q 'localStorage' js/theme.js
+          for jsfile in js/calculator.js js/validation.js js/catalog-page.js js/theme.js js/about-faq.js; do
+            if grep -q 'innerHTML' "$jsfile"; then
+              echo "Security error: unsafe innerHTML found in $jsfile"
+              exit 1
+            fi
+          done
+          echo "All CI quality checks passed."
+
+  deploy-vercel:
+    name: Deploy Project Artifacts to Vercel
+    needs: qa-audit
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Vercel Production (when VERCEL_TOKEN is configured)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then
+            npm install --global vercel@latest
+            vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+            vercel deploy --prod --yes --token="$VERCEL_TOKEN"
+          else
+            echo "VERCEL_TOKEN secret is not set; production deploy runs via Vercel Git integration."
+          fi

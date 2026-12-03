@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function(){try{var t=localStorage.getItem('chargeua-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();
+  </script>
+  <title>Каталог станцій, тарифи та планувальник маршруту — ChargeUA</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/Logo.svg">
+  <link rel="canonical" href="https://chargeua-selfwork.vercel.app/catalog.html">
+  <meta name="description" content="Повний каталог зарядних станцій ChargeUA (40+ хабів з data.json), фільтрація за містом, потужністю та генератором, тарифи Green Night та планувальник маршруту електромобіля.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ChargeUA">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Каталог станцій і планувальник маршруту — ChargeUA">
+  <meta property="og:description" content="Пошук станцій CCS2, CHAdeMO, GB/T, Type 2, тарифи та розумний розрахунок зупинок на трасі.">
+  <meta property="og:url" content="https://chargeua-selfwork.vercel.app/catalog.html">
+  <meta property="og:image" content="https://chargeua-selfwork.vercel.app/assets/images/og-chargeua.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#005EC9">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tailwind.min.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&amp;subset=cyrillic" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&amp;subset=cyrillic"></noscript>
+
+  <style>
+    @font-face {
+      font-family: 'Font Awesome 6 Free';
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+      src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Font Awesome 6 Brands';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-brands-400.woff2') format('woff2');
+    }
+    .fa-solid, .fa-brands { display: inline-block; font-style: normal; font-variant: normal; text-rendering: auto; line-height: 1; }
+    .fa-solid { font-family: 'Font Awesome 6 Free'; font-weight: 900; }
+    .fa-brands { font-family: 'Font Awesome 6 Brands'; font-weight: 400; }
+    .fa-house::before { content: "\f015"; }
+    .fa-charging-station::before { content: "\f5e7"; }
+    .fa-circle-info::before { content: "\f05a"; }
+    .fa-headset::before { content: "\f590"; }
+    .fa-file-code::before { content: "\f1c9"; }
+    .fa-route::before { content: "\f4d7"; }
+    .fa-map-location-dot::before { content: "\f5a0"; }
+    .fa-moon::before { content: "\f186"; }
+    .fa-sun::before { content: "\f185"; }
+    .fa-bars::before { content: "\f0c9"; }
+    .fa-xmark::before { content: "\f00d"; }
+    .fa-phone::before { content: "\f095"; }
+    .fa-envelope::before { content: "\f0e0"; }
+    .fa-telegram::before { content: "\f2c6"; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased transition-colors">
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+  <!-- ШАПКА САЙТУ -->
+  <header class="site-header bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="ChargeUA — на головну">
+        <img src="assets/images/Logo.svg" alt="ChargeUA Logo" class="logo__img" width="36" height="36">
+        <span class="logo__text">ChargeUA</span>
+      </a>
+
+      <button class="burger-btn" id="burger-btn" type="button" aria-label="Відкрити меню навігації" aria-expanded="false" aria-controls="site-nav">
+        <span class="burger-icon" aria-hidden="true">
+          <i class="fa-solid fa-bars burger-icon-bars"></i>
+          <i class="fa-solid fa-xmark burger-icon-close"></i>
+        </span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Головна навігація">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Головна</a></li>
+          <li><a class="nav__link" href="catalog.html" aria-current="page"><i class="fa-solid fa-charging-station" aria-hidden="true"></i>Каталог</a></li>
+          <li><a class="nav__link" href="about.html"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Про нас</a></li>
+          <li><a class="nav__link" href="contacts.html"><i class="fa-solid fa-headset" aria-hidden="true"></i>Контакти</a></li>
+          <li><a class="nav__link" href="#route-planner"><i class="fa-solid fa-route" aria-hidden="true"></i>Маршрут</a></li>
+          <li><a class="nav__link" href="#tariffs"><i class="fa-solid fa-charging-station" aria-hidden="true"></i>Тарифи</a></li>
+        </ul>
+        <div class="site-header__actions nav-mobile-actions">
+          <button type="button" class="theme-toggle-btn w-full" data-theme-toggle aria-pressed="false" aria-label="Увімкнути темну тему">
+            <i class="fa-solid fa-moon" data-theme-icon aria-hidden="true"></i>
+            <span data-theme-label>Темна тема</span>
+          </button>
+          <a class="btn btn--primary" href="index.html#map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>Жива мапа</a>
+        </div>
+      </nav>
+
+      <div class="site-header__actions header-desktop-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Увімкнути темну тему">
+          <i class="fa-solid fa-moon" data-theme-icon aria-hidden="true"></i>
+          <span data-theme-label>Темна</span>
+        </button>
+        <a class="btn btn--primary" href="index.html#map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>Жива мапа</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- БАНЕР КАТАЛОГУ -->
+    <section class="py-10 sm:py-14 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+      <div class="container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800">
+              Динамічні дані JSON API • 40+ хабів
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
+              Каталог станцій та розумний планувальник маршруту
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Шукайте швидкісні порти CCS2, CHAdeMO, GB/T та Type 2 по всій Україні, фільтруйте станції з автономними генераторами й прокладайте зупинки з точним розрахунком витрат.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="#stations-catalog" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold inline-flex items-center gap-2 transition-colors">
+                Обрати станцію
+              </a>
+              <a href="#route-planner" class="min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-bold inline-flex items-center gap-2 transition-colors">
+                Планувальник поїздки
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg bg-slate-900">
+              <img
+                src="assets/images/ai-catalog-hero.webp"
+                alt="Швидкісний зарядний термінал ChargeUA на трасі поблизу Карпат на світанку"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+                class="w-full h-auto object-cover aspect-video"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВІДЖЕТ: ПЛАНУВАЛЬНИК МАРШРУТУ -->
+    <section id="route-planner" class="py-10 sm:py-12 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800" aria-labelledby="planner-heading">
+      <div class="container">
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 pb-5 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400 mb-1">
+                Інтерактивний віджет • Захист від Edge Cases
+              </span>
+              <h2 id="planner-heading" class="text-2xl font-extrabold text-slate-900 dark:text-white">
+                Планувальник маршруту електромобіля
+              </h2>
+            </div>
+            <button
+              type="button"
+              id="rp-clear-stops"
+              class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            >
+              Очистити обрані хаби
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Вхідні параметри -->
+            <div class="lg:col-span-7 space-y-4">
+              <div>
+                <label for="rp-ev-select" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Автомобіль з відкритої бази <span class="text-blue-700 dark:text-sky-400">OpenEVData (1300+ моделей)</span>
+                </label>
+                <select
+                  id="rp-ev-select"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-blue-600"
+                >
+                  <option value="">Завантаження моделей з OpenEVData…</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="rp-distance" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Дистанція маршруту (км)
+                  </label>
+                  <input
+                    type="number"
+                    id="rp-distance"
+                    value="540"
+                    min="1"
+                    max="5000"
+                    step="10"
+                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-blue-600"
+                  >
+                </div>
+
+                <div>
+                  <label for="rp-soc" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Поточний заряд батареї (%)
+                  </label>
+                  <input
+                    type="number"
+                    id="rp-soc"
+                    value="35"
+                    min="0"
+                    max="100"
+                    step="1"
+                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-blue-600"
+                  >
+                </div>
+
+                <div>
+                  <label for="rp-battery" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Ємність батареї (кВт·год)
+                  </label>
+                  <input
+                    type="number"
+                    id="rp-battery"
+                    value="64"
+                    min="1"
+                    max="250"
+                    step="1"
+                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-blue-600"
+                  >
+                </div>
+
+                <div>
+                  <label for="rp-consumption" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Витрата (кВт·год / 100 км)
+                  </label>
+                  <input
+                    type="number"
+                    id="rp-consumption"
+                    value="18.5"
+                    min="1"
+                    max="80"
+                    step="0.5"
+                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:border-blue-600"
+                  >
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 cursor-pointer">
+                  <input type="checkbox" id="rp-night" class="w-5 h-5 accent-emerald-600 rounded">
+                  <span class="text-xs font-semibold text-emerald-900 dark:text-emerald-200">
+                    Нічний тариф Green Night (-25% з 23:00 до 07:00)
+                  </span>
+                </label>
+
+                <div class="p-3 rounded-xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="rp-weather-city" class="text-[11px] font-bold text-sky-900 dark:text-sky-200">
+                      Погода (Open-Meteo API):
+                    </label>
+                    <select id="rp-weather-city" class="text-xs font-bold rounded-lg px-2 py-1 bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white">
+                      <option value="49.84,24.03">Львів</option>
+                      <option value="50.45,30.52">Київ</option>
+                      <option value="46.48,30.74">Одеса</option>
+                      <option value="48.46,35.05">Дніпро</option>
+                    </select>
+                  </div>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="rp-weather" checked class="w-4 h-4 accent-blue-600 rounded">
+                    <span id="rp-weather-badge" class="text-[11px] font-semibold text-sky-900 dark:text-sky-200">
+                      Завантаження температури…
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="rp-error" role="alert" class="hidden p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-700 dark:text-rose-300"></div>
+
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                  Обрані станції у маршруті (зберігаються в localStorage)
+                </h3>
+                <div id="rp-stops-list" class="space-y-2"></div>
+              </div>
+            </div>
+
+            <!-- Результати розрахунку -->
+            <div class="lg:col-span-5 rounded-2xl bg-blue-50/80 dark:bg-slate-800/90 border border-blue-200 dark:border-slate-700 p-6 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">
+                  Оцінка поїздки (з резервом +10%)
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-100 dark:border-slate-700">
+                    <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Дозарядка</span>
+                    <strong id="rp-out-kwh" class="text-xl font-extrabold text-slate-900 dark:text-white">0 кВт·год</strong>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-100 dark:border-slate-700">
+                    <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Вартість</span>
+                    <strong id="rp-out-cost" class="text-xl font-extrabold text-blue-700 dark:text-sky-400">0 ₴</strong>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-100 dark:border-slate-700">
+                    <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Час на зарядці</span>
+                    <strong id="rp-out-time" class="text-base font-extrabold text-slate-900 dark:text-white">~0 хв</strong>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-100 dark:border-slate-700">
+                    <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Зупинки</span>
+                    <strong id="rp-out-stops" class="text-sm font-extrabold text-slate-900 dark:text-white">0 зупинок</strong>
+                  </div>
+                </div>
+              </div>
+
+              <p id="rp-out-range" class="mt-5 pt-4 border-t border-blue-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300">
+                Поточний запас: —
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАТАЛОГ СТАНЦІЙ З DATA.JSON -->
+    <section id="stations-catalog" class="py-10 sm:py-14 bg-slate-50 dark:bg-slate-950" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 id="catalog-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              Мережа хабів ChargeUA
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Показано <strong id="catalog-count" class="text-slate-900 dark:text-white">0</strong> із <strong id="catalog-total" class="text-slate-900 dark:text-white">0</strong> станцій із <code class="text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">assets/data/data.json</code>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+            <button
+              type="button"
+              id="btn-load-osm"
+              class="min-h-[42px] px-4 py-2 rounded-xl border border-emerald-500 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors"
+            >
+              + Підтягнути з OpenStreetMap (Live)
+            </button>
+            <button
+              type="button"
+              id="catalog-reset-btn"
+              class="min-h-[42px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            >
+              Скинути всі фільтри
+            </button>
+          </div>
+        </div>
+
+        <!-- Панель фільтрів -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 mb-6 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5">
+              <label for="catalog-search" class="sr-only">Пошук за назвою або адресою</label>
+              <input
+                type="search"
+                id="catalog-search"
+                placeholder="Пошук за назвою, вулицею або трасою (наприклад: King Cross, М-06)..."
+                class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-blue-600"
+              >
+            </div>
+            <div class="md:col-span-3">
+              <label for="filter-city" class="sr-only">Фільтр за містом</label>
+              <select
+                id="filter-city"
+                class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
+              >
+                <option value="all">Усі міста та траси</option>
+                <option value="Львів">Львів</option>
+                <option value="Київ">Київ</option>
+                <option value="Одеса">Одеса</option>
+                <option value="Дніпро">Дніпро</option>
+                <option value="Траси">Магістралі (М-06 / М-05)</option>
+              </select>
+            </div>
+            <div class="md:col-span-4">
+              <label for="catalog-sort" class="sr-only">Сортування</label>
+              <select
+                id="catalog-sort"
+                class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
+              >
+                <option value="power-desc">Сортування: за потужністю (спадання)</option>
+                <option value="price-asc">Сортування: спочатку дешевші</option>
+                <option value="rating-desc">Сортування: за рейтингом</option>
+                <option value="free-desc">Сортування: більше вільних портів</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Категорія потужності">
+              <button type="button" data-cat-filter="all" aria-pressed="true" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border border-blue-600 bg-blue-600 text-white transition-colors">Усі типи</button>
+              <button type="button" data-cat-filter="ultra" aria-pressed="false" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors">Ultra-DC ≥160 кВт</button>
+              <button type="button" data-cat-filter="dc" aria-pressed="false" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors">DC Fast</button>
+              <button type="button" data-cat-filter="ac" aria-pressed="false" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors">AC 22 кВт</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Тип конектора">
+              <button type="button" data-conn-filter="all" aria-pressed="true" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border border-blue-600 bg-blue-600 text-white transition-colors">Усі порти</button>
+              <button type="button" data-conn-filter="CCS2" aria-pressed="false" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors">CCS2</button>
+              <button type="button" data-conn-filter="CHAdeMO" aria-pressed="false" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors">CHAdeMO</button>
+              <button type="button" data-conn-filter="GB/T" aria-pressed="false" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors">GB/T</button>
+              <button type="button" data-conn-filter="Type 2" aria-pressed="false" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors">Type 2</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                <input type="checkbox" id="filter-free" class="w-4 h-4 accent-emerald-600 rounded">
+                Лише вільні
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                <input type="checkbox" id="filter-generator" class="w-4 h-4 accent-amber-500 rounded">
+                ⚡ З генератором
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Стан завантаження (Skeleton) -->
+        <div id="catalog-skeleton" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="h-60 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+          <div class="h-60 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+          <div class="h-60 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+        </div>
+
+        <!-- Стан помилки fetch -->
+        <div id="catalog-error" role="alert" class="hidden rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 p-6 text-center">
+          <p id="catalog-error-msg" class="text-sm font-semibold text-rose-700 dark:text-rose-300 mb-3"></p>
+          <button type="button" id="catalog-retry-btn" class="min-h-[42px] px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+            Спробувати ще раз
+          </button>
+        </div>
+
+        <!-- Порожній стан -->
+        <div id="catalog-empty" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center">
+          <p class="text-base font-bold text-slate-900 dark:text-white mb-2">Станцій за такими критеріями не знайдено</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Спробуйте змінити місто, тип конектора або зняти фільтр генератора.</p>
+          <button type="button" id="catalog-empty-reset" class="min-h-[42px] px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+            Показати всі станції
+          </button>
+        </div>
+
+        <!-- Сітка станцій -->
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ТАРИФНІ ПЛАНИ ТА ГРАФІК ЕКОНОМІЇ (CHART.JS) -->
+    <section id="tariffs" class="py-12 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800" aria-labelledby="tariffs-heading">
+      <div class="container space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400 mb-1">
+              Прозоре ціноутворення
+            </span>
+            <h2 id="tariffs-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              Тарифні плани ChargeUA
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Дані тарифів завантажуються динамічно з <code class="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">data.json</code>. Усі ціни включають ПДВ.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+            <div id="nbu-rate-badge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 text-xs font-bold text-blue-800 dark:text-sky-300">
+              Курс НБУ EUR/UAH: завантаження…
+            </div>
+            <div id="spot-price-badge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+              Біржа електроенергії (Awattar): завантаження…
+            </div>
+          </div>
+        </div>
+
+        <div id="tariffs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+                Порівняння вартості 100 км пробігу (₴)
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Інтерактивна візуалізація через Chart.js на основі показників мережі
+              </p>
+            </div>
+          </div>
+          <div class="h-72 w-full">
+            <canvas id="costComparisonChart" aria-label="Діаграма порівняння вартості 100 км пробігу"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="site-footer__columns">
+        <section aria-labelledby="footer-about">
+          <a class="logo logo--footer" href="index.html" aria-label="ChargeUA — на головну">
+            <img src="assets/images/Logo-white.svg" alt="ChargeUA Logo" class="logo__img" width="38" height="38">
+            <span class="logo__text">ChargeUA</span>
+          </a>
+          <h2 class="visually-hidden" id="footer-about">Про ChargeUA</h2>
+          <p class="site-footer__desc">Національний агрегатор та веб-помічник зарядної інфраструктури України.<br>Швидкий пошук та моніторинг станцій у блекаути.</p>
+        </section>
+        <nav aria-label="Швидкі посилання">
+          <h2 class="site-footer__title">Сторінки MVP</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Головна сторінка</a></li>
+            <li><a href="catalog.html">Каталог станцій і маршрути</a></li>
+            <li><a href="about.html">Про мережу та FAQ</a></li>
+            <li><a href="contacts.html">Контакти та підтримка</a></li>
+            <li><a href="selfwork-report.html">Підсумковий веб-звіт</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-legal">
+          <h2 class="site-footer__title" id="footer-legal">Інформація та тарифи</h2>
+          <ul class="site-footer__list">
+            <li><a href="about.html#legal">Умови надання послуг</a></li>
+            <li><a href="about.html#privacy">Політика конфіденційності</a></li>
+            <li><a href="catalog.html#tariffs">Тарифи та Green Night</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="footer-contacts">
+          <h2 class="site-footer__title" id="footer-contacts">Цілодобова підтримка</h2>
+          <address>
+            <ul class="site-footer__list">
+              <li><a href="tel:+380800300400"><i class="fa-solid fa-phone" aria-hidden="true"></i>0 800 300 400</a></li>
+              <li><a href="mailto:support@chargeua.ua"><i class="fa-solid fa-envelope" aria-hidden="true"></i>support@chargeua.ua</a></li>
+              <li><span><i class="fa-brands fa-telegram" aria-hidden="true"></i>Telegram: @chargeua_support</span></li>
+            </ul>
+          </address>
+        </section>
+      </div>
+      <p class="site-footer__copy">© 2026 ChargeUA. Усі права захищено. Студентський навчальний проєкт (НУ «Львівська політехніка», кафедра САПР, студент Лемішка А.А., гр. ПП-24).</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="js/catalog-page.js" defer></script>
+</body>
+</html>

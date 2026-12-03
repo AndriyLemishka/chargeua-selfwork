@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChargeUA • Підсумковий веб-звіт Самостійної роботи (MVP Рівень A)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/Logo.svg">
+  <link rel="canonical" href="https://chargeua-selfwork.vercel.app/selfwork-report.html">
+  <meta name="description" content="Підсумковий веб-звіт самостійної роботи ChargeUA: 4-сторінковий MVP, Dark/Light Mode (localStorage), data.json (fetch/async-await), ШІ-медіаактиви, CI/CD, аудит Lighthouse та 12 контрольних запитань.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ChargeUA — Підсумковий веб-звіт Самостійної роботи">
+  <meta property="og:description" content="Повний звіт MVP-проєкту ChargeUA: архітектура 4 сторінок, Prompt Log, результати Lighthouse та QR-доступ.">
+  <meta property="og:url" content="https://chargeua-selfwork.vercel.app/selfwork-report.html">
+  <meta property="og:image" content="https://chargeua-selfwork.vercel.app/assets/images/og-chargeua.jpg">
+  <meta name="theme-color" content="#0b0f19">
+  <style>
+    :root {
+      --bg: #0b0f19; --surface: #111827; --surface-card: #1e293b; --border: #334155;
+      --border-light: #1f293d; --text: #f8fafc; --text-muted: #94a3b8; --text-dim: #64748b;
+      --primary: #38bdf8; --primary-strong: #0284c7; --accent: #10b981; --accent-bg: rgba(16, 185, 129, 0.12);
+      --code-bg: #070b14; --radius-md: 16px; --radius-lg: 22px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    html.light {
+      --bg: #f1f5f9; --surface: #ffffff; --surface-card: #f8fafc; --border: #cbd5e1;
+      --border-light: #e2e8f0; --text: #0f172a; --text-muted: #475569; --text-dim: #64748b;
+      --primary: #005ec9; --primary-strong: #004ba0; --accent: #059669; --accent-bg: rgba(5, 150, 105, 0.1);
+      --code-bg: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 64px; font-size: 15px; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar { position: sticky; top: 0; z-index: 100; background: rgba(11, 15, 25, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light); }
+    html.light .topbar { background: rgba(255, 255, 255, 0.94); }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+    .brand-badge { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; background: linear-gradient(135deg, #10b981, #0284c7); color: #fff; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+    .btn-primary { background: var(--primary-strong); border-color: var(--primary-strong); color: #fff; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
+    .hero-card { background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(0, 94, 201, 0.14)); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px; }
+    .hero-card h1 { font-size: clamp(22px, 3vw, 30px); margin: 6px 0 10px; line-height: 1.25; }
+    .section-block { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 20px; margin-bottom: 18px; }
+    .section-block h2 { font-size: 19px; margin-bottom: 12px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .mini-card { background: var(--surface-card); border: 1px solid var(--border-light); border-radius: 12px; padding: 14px; }
+    .mini-card strong { display: block; font-size: 15px; margin-bottom: 4px; color: var(--primary); }
+    .mini-card p { font-size: 13px; color: var(--text-muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-light); border-radius: 12px; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+    th { background: var(--surface-card); color: var(--primary); font-size: 12px; text-transform: uppercase; }
+    .qr-box { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+    @media (max-width: 640px) { .qr-box { grid-template-columns: 1fr; } }
+    #qrcode { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; }
+    .qa-item { border: 1px solid var(--border-light); border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+    .qa-btn { width: 100%; text-align: left; padding: 13px 16px; background: var(--surface-card); color: var(--text); border: none; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; }
+    .qa-body { display: none; padding: 12px 16px; font-size: 13.5px; color: var(--text-muted); border-top: 1px solid var(--border-light); }
+    .qa-item.open .qa-body { display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>ChargeUA</span>
+        <span class="brand-badge">Самостійна робота • Рівень A</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="index.html">Головна</a>
+        <a class="btn" href="catalog.html">Каталог</a>
+        <a class="btn" href="about.html">Про нас</a>
+        <a class="btn" href="contacts.html">Контакти</a>
+        <button type="button" class="btn" id="themeToggleBtn">Світла тема</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div style="font-size:12px; font-weight:700; color:var(--accent); text-transform:uppercase;">
+        НУ «Львівська політехніка» • Кафедра САПР • Лемішка А.А. (ПП-24)
+      </div>
+      <h1>Підсумковий MVP-проєкт: 4-сторінковий вебзастосунок ChargeUA</h1>
+      <p style="color:var(--text-muted); font-size:14.5px; max-width:850px;">
+        Розширення екосистеми ChargeUA відповідно до всіх архітектурних вимог та додаткових інженерних критеріїв оцінки «Відмінно (A)»: мультисторінкова навігація, Tailwind CSS v3 з <code>darkMode: 'class'</code>, збереження теми у <code>localStorage</code>, асинхронне завантаження <code>data.json</code>, інтерактивний планувальник маршруту з обробкою Edge Cases, унікальні ШІ-зображення, CI/CD через GitHub Actions та моніторинг Vercel Web Analytics.
+      </p>
+    </section>
+
+    <section class="section-block">
+      <h2>1. Архітектура 4 сторінок та ключові модулі</h2>
+      <div class="grid-cards">
+        <a class="mini-card" href="index.html">
+          <strong>index.html — Головна</strong>
+          <p>Hero, калькулятор зарядки, Live-мапа Leaflet (40+ станцій), відеослайдер, Fancybox, Swiper та форма.</p>
+        </a>
+        <a class="mini-card" href="catalog.html">
+          <strong>catalog.html — Каталог і Маршрут</strong>
+          <p>Завантаження <code>data.json</code> через <code>fetch</code>, фільтри портів, Route Planner (Edge Cases) та графік Chart.js.</p>
+        </a>
+        <a class="mini-card" href="about.html">
+          <strong>about.html — Про мережу та FAQ</strong>
+          <p>Ключові метрики автономності, таймлайн 2023–2026, галерея хабів, динамічний FAQ-акордеон та SLA.</p>
+        </a>
+        <a class="mini-card" href="contacts.html">
+          <strong>contacts.html — Контакти 24/7</strong>
+          <p>Канали підтримки, форма зворотного зв'язку з RegEx-валідацією та журналом звернень у <code>localStorage</code>.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>2. Чек-лист вимог на оцінку «A / Відмінно»</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Критерій</th><th>Реалізація у проєкті ChargeUA</th><th>Файл / Модуль</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Мінімум 4 сторінки</td><td>Головна, Каталог станцій, Про нас, Контакти з єдиною адаптивною шапкою та футером</td><td><code>index.html</code>, <code>catalog.html</code>, <code>about.html</code>, <code>contacts.html</code></td></tr>
+            <tr><td>Dark/Light Mode + localStorage</td><td>Anti-FOUC скрипт у <code>&lt;head&gt;</code>, Tailwind <code>dark:</code> утиліти та збереження у <code>chargeua-theme</code></td><td><code>tailwind.config.js</code>, <code>js/theme.js</code></td></tr>
+            <tr><td>Mock-дані (JSON) + fetch</td><td>Асинхронний <code>fetch('assets/data/data.json')</code> з <code>async/await</code>, skeleton і retry-обробником</td><td><code>assets/data/data.json</code>, <code>js/catalog-page.js</code>, <code>js/about-faq.js</code></td></tr>
+            <tr><td>Складний інтерактивний віджет</td><td>Планувальник маршруту (захист від ділення на нуль, NaN, від'ємних чисел) + калькулятор</td><td><code>js/catalog-page.js</code>, <code>js/calculator.js</code></td></tr>
+            <tr><td>Унікальні ШІ-зображення</td><td>3 фірмові ШІ-генерації без стоків (OG-картка, нічний хаб 240 кВт, карпатський термінал)</td><td><code>assets/images/og-chargeua.jpg</code>, <code>ai-hub-night.webp</code>, <code>ai-catalog-hero.webp</code></td></tr>
+            <tr><td>CI/CD GitHub Actions</td><td>Quality Gate (<code>node --check</code>, JSON-парсинг, SEO/OG чек, заборона <code>innerHTML</code>) + автодеплой</td><td><code>.github/workflows/deploy.yml</code></td></tr>
+            <tr><td>SEO, Open Graph та Аналітика</td><td><code>og:image</code> 1200×630, <code>canonical</code>, <code>sitemap.xml</code>, умовне підключення Vercel Web Analytics</td><td><code>js/analytics.js</code>, <code>sitemap.xml</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>3. Мобільна перевірка (QR-код на Production)</h2>
+      <div class="qr-box">
+        <div id="qrcode" aria-label="QR-код для відкриття ChargeUA на смартфоні"></div>
+        <div>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">
+            Відскануйте QR-код камерою смартфона (рівень корекції помилок <strong>H</strong>) або перейдіть за прямим текстовим посиланням:
+          </p>
+          <p><a href="https://chargeua-selfwork.vercel.app/" target="_blank" rel="noopener"><strong>https://chargeua-selfwork.vercel.app/</strong></a></p>
+          <p style="margin-top:6px;"><a href="https://chargeua-selfwork.vercel.app/catalog.html" target="_blank" rel="noopener">https://chargeua-selfwork.vercel.app/catalog.html</a></p>
+          <p style="margin-top:6px;"><a href="https://github.com/AndriyLemishka/chargeua-selfwork" target="_blank" rel="noopener">GitHub: AndriyLemishka/chargeua-selfwork</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>4. Контрольні запитання до захисту (12 / 12)</h2>
+      <div id="qaList"></div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script>
+    const qaData = [
+      { q: "1. Що таке адаптивна верстка за принципом Mobile-First і як вона реалізується в Tailwind CSS?", a: "Базові класи Tailwind (наприклад, grid-cols-1, text-sm) проєктуються під вузькі мобільні екрани, а префікси sm:, md:, lg: додають розкладку в 2–4 колонки при збільшенні ширини вікна." },
+      { q: "2. Поясніть різницю між Few-Shot Prompting та Chain-of-Thought у вашому проєкті.", a: "Few-Shot задає ШІ кілька конкретних прикладів формату (так ми формували схему об'єктів у data.json), а Chain-of-Thought змушує модель покроково розбити формули планувальника маршруту й перевірити граничні значення перед генерацією JS." },
+      { q: "3. Для чого використовується localStorage і як реалізовано Dark/Light Mode?", a: "js/theme.js зберігає рядок 'dark' або 'light' під ключем 'chargeua-theme', а короткий inline-скрипт у <head> зчитує його до першого рендеру, додаючи клас dark на <html> без спалаху світлої теми (FOUC)." },
+      { q: "4. Що таке fetch() та чому завантаження data.json асинхронне?", a: "fetch() повертає Promise і завантажує assets/data/data.json у фоні через async/await без блокування головного потоку браузера; під час очікування користувач бачить skeleton-заглушку, а при збої — кнопку повтору." },
+      { q: "5. Навіщо потрібна клієнтська валідація RegEx, якщо є серверна?", a: "Клієнтська перевірка у js/validation.js миттєво підказує помилки формату email чи телефону (+380XXXXXXXXX) без зайвих запитів до сервера й покращує UX, але не замінює серверний захист у бойових системах." },
+      { q: "6. Поясніть концепцію Grounding (заземлення) у NotebookLM або Gemini.", a: "Grounding обмежує відповіді моделі реальними документами чи файлами коду (наприклад, специфікацією selfwork.html та нашим data.json), щоб зменшити галюцинації й отримати точні посилання на фактичні API." },
+      { q: "7. Як працює CI/CD через GitHub Actions у ChargeUA?", a: "Після push у main запускається .github/workflows/deploy.yml: Quality Gate перевіряє синтаксис JS через node --check, валідність JSON, SEO/OG теги на всіх 4 сторінках та відсутність innerHTML, після чого йде деплой на Vercel." },
+      { q: "8. Що вимірює Google Lighthouse і чому Performance критичний для мобільних?", a: "Оцінює Performance, Accessibility, Best Practices і SEO. На мобільних мережах Slow 4G важкі стилі й скрипти різко затримують LCP, тому критично оптимізувати зображення у WebP і відкладати некритичні ресурси." },
+      { q: "9. Для чого потрібні метатеги Open Graph (og:title, og:image тощо)?", a: "Вони формують привабливу картку прев'ю (заголовок, опис і брендова картинка og-chargeua.jpg 1200×630) при поширенні посилання в Telegram, Viber, LinkedIn чи Facebook." },
+      { q: "10. Як утиліти overflow та позиціонування у Tailwind допомагають будувати інтерфейси?", a: "fixed inset-0, z-[9999] та overflow-hidden керують модальним вікном #successModal і закріпленою шапкою .site-header, блокуючи прокрутку фону при відкритому меню." },
+      { q: "11. Що таке DOM і як ви рендерили картки станцій без innerHTML?", a: "DOM — дерево об'єктів HTML-документа. У js/catalog-page.js та js/about-faq.js ми створюємо елементи через document.createElement() і вставляємо текст через textContent, що повністю виключає XSS-вразливість." },
+      { q: "12. Чому небезпечно сліпо копіювати код ШІ і як ви його дебажили?", a: "ШІ може пропустити ділення на нуль, створити 404 на локалхості чи зламати контраст у Dark Mode. Усе перевірялося через Chrome DevTools Console, Network, node --check та автоматичні сценарії Playwright." }
+    ];
+
+    const qaList = document.getElementById('qaList');
+    qaData.forEach((item) => {
+      const wrap = document.createElement('article');
+      wrap.className = 'qa-item';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'qa-btn';
+      btn.setAttribute('aria-expanded', 'false');
+      const qSpan = document.createElement('span');
+      qSpan.textContent = item.q;
+      const arrow = document.createElement('span');
+      arrow.textContent = '▾';
+      btn.appendChild(qSpan);
+      btn.appendChild(arrow);
+
+      const body = document.createElement('div');
+      body.className = 'qa-body';
+      body.textContent = item.a;
+
+      btn.addEventListener('click', () => {
+        const open = wrap.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      wrap.appendChild(btn);
+      wrap.appendChild(body);
+      qaList.appendChild(wrap);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const qrEl = document.getElementById('qrcode');
+      if (qrEl && typeof window.QRCode !== 'undefined') {
+        new window.QRCode(qrEl, {
+          text: 'https://chargeua-selfwork.vercel.app/',
+          width: 164,
+          height: 164,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.H
+        });
+      }
+      const toggle = document.getElementById('themeToggleBtn');
+      toggle.addEventListener('click', () => {
+        const isLight = document.documentElement.classList.toggle('light');
+        document.documentElement.classList.toggle('dark', !isLight);
+        toggle.textContent = isLight ? 'Темна тема' : 'Світла тема';
+      });
+    });
+  </script>
+</body>
+</html>

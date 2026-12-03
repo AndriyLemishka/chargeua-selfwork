@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function(){try{var t=localStorage.getItem('chargeua-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();
+  </script>
+  <title>Контакти, підтримка 24/7 та партнерство — ChargeUA</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/Logo.svg">
+  <link rel="canonical" href="https://chargeua-selfwork.vercel.app/contacts.html">
+  <meta name="description" content="Звернення до служби підтримки ChargeUA 24/7, партнерське встановлення зарядних станцій біля ТРЦ і бізнес-центрів, інтерактивна форма з клієнтською валідацією RegEx.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ChargeUA">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Контакти та підтримка 24/7 — ChargeUA">
+  <meta property="og:description" content="Цілодобова лінія підтримки водіїв електромобілів та форма зворотного зв'язку з миттєвою перевіркою даних.">
+  <meta property="og:url" content="https://chargeua-selfwork.vercel.app/contacts.html">
+  <meta property="og:image" content="https://chargeua-selfwork.vercel.app/assets/images/og-chargeua.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#005EC9">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tailwind.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&amp;subset=cyrillic" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&amp;subset=cyrillic"></noscript>
+
+  <style>
+    @font-face {
+      font-family: 'Font Awesome 6 Free';
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+      src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Font Awesome 6 Brands';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-brands-400.woff2') format('woff2');
+    }
+    .fa-solid, .fa-brands { display: inline-block; font-style: normal; font-variant: normal; text-rendering: auto; line-height: 1; }
+    .fa-solid { font-family: 'Font Awesome 6 Free'; font-weight: 900; }
+    .fa-brands { font-family: 'Font Awesome 6 Brands'; font-weight: 400; }
+    .fa-house::before { content: "\f015"; }
+    .fa-charging-station::before { content: "\f5e7"; }
+    .fa-circle-info::before { content: "\f05a"; }
+    .fa-headset::before { content: "\f590"; }
+    .fa-file-code::before { content: "\f1c9"; }
+    .fa-map-location-dot::before { content: "\f5a0"; }
+    .fa-moon::before { content: "\f186"; }
+    .fa-sun::before { content: "\f185"; }
+    .fa-bars::before { content: "\f0c9"; }
+    .fa-xmark::before { content: "\f00d"; }
+    .fa-chevron-down::before { content: "\f078"; }
+    .fa-phone::before { content: "\f095"; }
+    .fa-envelope::before { content: "\f0e0"; }
+    .fa-location-dot::before { content: "\f3c5"; }
+    .fa-telegram::before { content: "\f2c6"; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased transition-colors">
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+  <!-- ШАПКА САЙТУ -->
+  <header class="site-header bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="ChargeUA — на головну">
+        <img src="assets/images/Logo.svg" alt="ChargeUA Logo" class="logo__img" width="36" height="36">
+        <span class="logo__text">ChargeUA</span>
+      </a>
+
+      <button class="burger-btn" id="burger-btn" type="button" aria-label="Відкрити меню навігації" aria-expanded="false" aria-controls="site-nav">
+        <span class="burger-icon" aria-hidden="true">
+          <i class="fa-solid fa-bars burger-icon-bars"></i>
+          <i class="fa-solid fa-xmark burger-icon-close"></i>
+        </span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Головна навігація">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Головна</a></li>
+          <li><a class="nav__link" href="catalog.html"><i class="fa-solid fa-charging-station" aria-hidden="true"></i>Каталог</a></li>
+          <li><a class="nav__link" href="about.html"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Про нас</a></li>
+          <li><a class="nav__link" href="contacts.html" aria-current="page"><i class="fa-solid fa-headset" aria-hidden="true"></i>Контакти</a></li>
+          <li><a class="nav__link" href="#feedbackForm"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Форма</a></li>
+        </ul>
+        <div class="site-header__actions nav-mobile-actions">
+          <button type="button" class="theme-toggle-btn w-full" data-theme-toggle aria-pressed="false" aria-label="Увімкнути темну тему">
+            <i class="fa-solid fa-moon" data-theme-icon aria-hidden="true"></i>
+            <span data-theme-label>Темна тема</span>
+          </button>
+          <a class="btn btn--primary" href="catalog.html"><i class="fa-solid fa-charging-station" aria-hidden="true"></i>Каталог станцій</a>
+        </div>
+      </nav>
+
+      <div class="site-header__actions header-desktop-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Увімкнути темну тему">
+          <i class="fa-solid fa-moon" data-theme-icon aria-hidden="true"></i>
+          <span data-theme-label>Темна</span>
+        </button>
+        <a class="btn btn--primary" href="catalog.html"><i class="fa-solid fa-charging-station" aria-hidden="true"></i>Каталог станцій</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- КАНАЛИ ЗВ'ЯЗКУ -->
+    <section class="py-12 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+      <div class="container">
+        <div class="max-w-2xl mb-8">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800 mb-3">
+            Диспетчерський центр 24/7
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight mb-3">
+            Контакти та підтримка водіїв ChargeUA
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Середній час відповіді оператора на гарячій лінії — 28 секунд. Для бізнесу та девелоперів працює окремий інженерний відділ підключень.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-5">
+            <span class="inline-flex w-10 h-10 items-center justify-center rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-sky-400 mb-3" aria-hidden="true">
+              <i class="fa-solid fa-phone"></i>
+            </span>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Гаряча лінія 24/7</h2>
+            <a href="tel:+380800300400" class="text-base font-extrabold text-blue-700 dark:text-sky-400 hover:underline">0 800 300 400</a>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Безкоштовно з усіх мобільних України</p>
+          </article>
+
+          <article class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-5">
+            <span class="inline-flex w-10 h-10 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 mb-3" aria-hidden="true">
+              <i class="fa-brands fa-telegram"></i>
+            </span>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Telegram-диспетчер</h2>
+            <p class="text-base font-extrabold text-slate-900 dark:text-white">@chargeua_support</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Перезапуск порту та перевірка сесій</p>
+          </article>
+
+          <article class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-5">
+            <span class="inline-flex w-10 h-10 items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 mb-3" aria-hidden="true">
+              <i class="fa-solid fa-envelope"></i>
+            </span>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Електронна пошта</h2>
+            <a href="mailto:support@chargeua.ua" class="text-base font-extrabold text-blue-700 dark:text-sky-400 hover:underline">support@chargeua.ua</a>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Партнерські заявки та корпоративні автопарки</p>
+          </article>
+
+          <article class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-5">
+            <span class="inline-flex w-10 h-10 items-center justify-center rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 mb-3" aria-hidden="true">
+              <i class="fa-solid fa-location-dot"></i>
+            </span>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Головний офіс</h2>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">м. Львів, вул. Стрийська, 352</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Пн–Пт: 09:00–18:00</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ + ЖУРНАЛ ТЕСТОВИХ ЗВЕРНЕНЬ -->
+    <section class="py-12 bg-slate-50 dark:bg-slate-950" aria-labelledby="contact-form-title">
+      <div class="container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8">
+            <div class="mb-6">
+              <h2 id="contact-form-title" class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">
+                Надіслати звернення онлайн
+              </h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                Клієнтська валідація перевіряє email і номер телефону (+380XXXXXXXXX) через регулярні вирази в реальному часі.
+              </p>
+            </div>
+
+            <form id="feedbackForm" novalidate class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label for="username" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Ім’я <span class="text-rose-600" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    autocomplete="name"
+                    required
+                    minlength="2"
+                    aria-required="true"
+                    aria-describedby="nameError"
+                    aria-invalid="false"
+                    placeholder="Наприклад: Андрій"
+                    class="w-full min-h-[44px] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-xl transition-colors placeholder:text-slate-400 focus:outline-none focus:border-blue-600"
+                  >
+                  <p id="nameError" class="hidden mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="email" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Електронна пошта <span class="text-rose-600" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    aria-required="true"
+                    aria-describedby="emailError"
+                    aria-invalid="false"
+                    placeholder="name@gmail.com"
+                    class="w-full min-h-[44px] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-xl transition-colors placeholder:text-slate-400 focus:outline-none focus:border-blue-600"
+                  >
+                  <p id="emailError" class="hidden mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="phone" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Номер телефону <span class="text-rose-600" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    required
+                    aria-required="true"
+                    aria-describedby="phoneHint phoneError"
+                    aria-invalid="false"
+                    placeholder="+380501234567"
+                    class="w-full min-h-[44px] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-xl transition-colors placeholder:text-slate-400 focus:outline-none focus:border-blue-600"
+                  >
+                  <p id="phoneHint" class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    Формат: +380XXXXXXXXX (можна ввести з 0)
+                  </p>
+                  <p id="phoneError" class="hidden mt-1 text-xs font-medium text-rose-600 dark:text-rose-400" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="feedbackTopic" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Тема звернення
+                  </label>
+                  <select
+                    id="feedbackTopic"
+                    name="topic"
+                    class="w-full min-h-[44px] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-xl transition-colors focus:outline-none focus:border-blue-600"
+                  >
+                    <option value="Технічна підтримка на станції">Технічна підтримка на станції</option>
+                    <option value="Тарифи та Green Night">Тарифи та абонемент Green Night</option>
+                    <option value="Партнерство / встановлення станції">Партнерство / встановлення станції</option>
+                    <option value="Інше питання">Інше питання</option>
+                  </select>
+                </div>
+
+                <div class="md:col-span-2">
+                  <label for="message" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Повідомлення <span class="text-rose-600" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    required
+                    minlength="10"
+                    aria-required="true"
+                    aria-describedby="messageError"
+                    aria-invalid="false"
+                    placeholder="Опишіть запитання або вкажіть адресу станції (мінімум 10 символів)..."
+                    class="w-full min-h-[112px] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-xl transition-colors resize-y placeholder:text-slate-400 focus:outline-none focus:border-blue-600"
+                  ></textarea>
+                  <p id="messageError" class="hidden mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400" role="alert"></p>
+                </div>
+
+                <div class="md:col-span-2">
+                  <div class="flex items-start gap-2.5">
+                    <input
+                      type="checkbox"
+                      id="agreement"
+                      name="agreement"
+                      required
+                      aria-required="true"
+                      aria-describedby="agreementError"
+                      aria-invalid="false"
+                      class="h-5 w-5 mt-0.5 rounded border-gray-300 accent-blue-600 cursor-pointer flex-shrink-0"
+                    >
+                    <label for="agreement" class="text-sm text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+                      Погоджуюсь із <a href="about.html#privacy" class="text-blue-600 dark:text-sky-400 font-medium underline">політикою конфіденційності</a> та демонстраційною перевіркою форми.
+                    </label>
+                  </div>
+                  <p id="agreementError" class="hidden mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400" role="alert"></p>
+                </div>
+
+                <div class="md:col-span-2 mt-1">
+                  <button
+                    type="submit"
+                    id="submitFeedbackBtn"
+                    class="w-full sm:w-fit min-h-[44px] px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-all"
+                  >
+                    Надіслати повідомлення
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Бічна панель: останні локальні звернення + партнерський FAQ -->
+          <aside class="lg:col-span-4 space-y-6">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">
+                Журнал демо-звернень
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
+                Зберігається локально в <code class="px-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">localStorage</code> без відправки на зовнішній сервер.
+              </p>
+              <div id="submissionLog" class="space-y-2.5"></div>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white mb-3">
+                Питання про партнерство і тарифи
+              </h3>
+              <div id="faq-list" data-faq-categories="Партнерство,Тарифи,Надійність" class="space-y-2.5"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ДОСТУПНЕ МОДАЛЬНЕ ВІКНО УСПІШНОГО НАДСИЛАННЯ -->
+  <div
+    id="successModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-describedby="modalDesc"
+    class="fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
+  >
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-md w-full p-6 text-center">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400" aria-hidden="true">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" width="28" height="28">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h3 id="modalTitle" class="text-xl font-bold text-slate-900 dark:text-white mb-2">
+        Запит перевірено
+      </h3>
+      <p id="modalDesc" class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+        Форма успішно пройшла клієнтську валідацію RegEx та збережена у локальному журналі демонстрації.
+      </p>
+      <button
+        type="button"
+        id="closeModalBtn"
+        class="w-full min-h-[44px] px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors"
+      >
+        Закрити
+      </button>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="site-footer__columns">
+        <section aria-labelledby="footer-about">
+          <a class="logo logo--footer" href="index.html" aria-label="ChargeUA — на головну">
+            <img src="assets/images/Logo-white.svg" alt="ChargeUA Logo" class="logo__img" width="38" height="38">
+            <span class="logo__text">ChargeUA</span>
+          </a>
+          <h2 class="visually-hidden" id="footer-about">Про ChargeUA</h2>
+          <p class="site-footer__desc">Національний агрегатор та веб-помічник зарядної інфраструктури України.<br>Швидкий пошук та моніторинг станцій у блекаути.</p>
+        </section>
+        <nav aria-label="Швидкі посилання">
+          <h2 class="site-footer__title">Сторінки MVP</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Головна сторінка</a></li>
+            <li><a href="catalog.html">Каталог станцій і маршрути</a></li>
+            <li><a href="about.html">Про мережу та FAQ</a></li>
+            <li><a href="contacts.html">Контакти та підтримка</a></li>
+            <li><a href="selfwork-report.html">Підсумковий веб-звіт</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-legal">
+          <h2 class="site-footer__title" id="footer-legal">Інформація та тарифи</h2>
+          <ul class="site-footer__list">
+            <li><a href="about.html#legal">Умови надання послуг</a></li>
+            <li><a href="about.html#privacy">Політика конфіденційності</a></li>
+            <li><a href="catalog.html#tariffs">Тарифи та Green Night</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="footer-contacts">
+          <h2 class="site-footer__title" id="footer-contacts">Цілодобова підтримка</h2>
+          <address>
+            <ul class="site-footer__list">
+              <li><a href="tel:+380800300400"><i class="fa-solid fa-phone" aria-hidden="true"></i>0 800 300 400</a></li>
+              <li><a href="mailto:support@chargeua.ua"><i class="fa-solid fa-envelope" aria-hidden="true"></i>support@chargeua.ua</a></li>
+              <li><span><i class="fa-brands fa-telegram" aria-hidden="true"></i>Telegram: @chargeua_support</span></li>
+            </ul>
+          </address>
+        </section>
+      </div>
+      <p class="site-footer__copy">© 2026 ChargeUA. Усі права захищено. Студентський навчальний проєкт (НУ «Львівська політехніка», кафедра САПР, студент Лемішка А.А., гр. ПП-24).</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/about-faq.js" defer></script>
+</body>
+</html>
