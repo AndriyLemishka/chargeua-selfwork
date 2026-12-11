@@ -111,6 +111,11 @@
     /* Composited GPU promotion for animations */
     .pulse-dot, .animate-pulse {
       will-change: transform, opacity;
+    }
+    #map-section, #stations, #benefits, #materials, #gallery, #reviews, #tariffs, #contact-section, footer.site-footer {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 650px;
+    }
       transform: translateZ(0);
     }
   
@@ -2849,11 +2854,7 @@
   <script src="js/materials-slider.js?v=2" defer></script>
   <!-- Модуль валідації форми зворотного зв'язку -->
   <script src="js/validation.js" defer></script>
-  <!-- Зовнішні Vanilla JS медіабібліотеки через CDN (ЛР №10: Swiper.js v11, Fancybox v5, Typed.js v2.0.12) -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
-  <!-- Модуль ініціалізації медіаплагінів ЛР №10 -->
+  <!-- Зовнішні медіабібліотеки (Swiper, Fancybox, Typed) підвантажуються ліниво в js/media-plugins.js для максимального Performance -->
   <script src="js/media-plugins.js" defer></script>
 </body>
 </html>

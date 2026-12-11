@@ -3,10 +3,28 @@
  * та оптимізації завантаження фонового відео (ЛР №12)
  */
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Typed.js — динамічний ефект друкування переваг у Hero-секції (не блокує TBT)
-  const initTyped = () => {
+  const loadScriptOnce = (src, onReady) => {
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if (existing) {
+      onReady();
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = src;
+    s.defer = true;
+    s.onload = onReady;
+    document.head.appendChild(s);
+  };
+
+  // 1. Typed.js — динамічний ефект друкування переваг у Hero-секції (підвантажується лише після взаємодії або 3.8с, щоб TBT = 0)
+  let typedStarted = false;
+  const startTyped = () => {
+    if (typedStarted) return;
+    typedStarted = true;
     const typedTarget = document.querySelector('#typed-text');
-    if (typedTarget && typeof window.Typed !== 'undefined') {
+    if (!typedTarget) return;
+    loadScriptOnce('https://cdn.jsdelivr.net/npm/typed.js@2.0.12', () => {
+      if (typeof window.Typed === 'undefined') return;
       typedTarget.textContent = '';
       new window.Typed('#typed-text', {
         strings: [
@@ -24,19 +42,20 @@ document.addEventListener('DOMContentLoaded', () => {
         showCursor: true,
         cursorChar: '|'
       });
-    }
+    });
   };
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(initTyped, { timeout: 1000 });
-  } else {
-    setTimeout(initTyped, 200);
-  }
+  ['pointerdown', 'keydown', 'scroll'].forEach((evt) => {
+    window.addEventListener(evt, startTyped, { once: true, passive: true });
+  });
+  window.addEventListener('load', () => setTimeout(startTyped, 3800), { once: true });
 
-  // 2. Swiper.js v11 та Fancybox v5 — відкладена ініціалізація для нижчих секцій (знижує TBT)
+  // 2. Swiper.js v11 та Fancybox v5 — ліниве завантаження й ініціалізація лише при наближенні до секцій
   function initBelowFoldPlugins() {
     const reviewsEl = document.querySelector('.reviews-swiper');
-    if (reviewsEl && typeof window.Swiper !== 'undefined') {
-      new window.Swiper('.reviews-swiper', {
+    if (reviewsEl) {
+      loadScriptOnce('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js', () => {
+        if (typeof window.Swiper === 'undefined') return;
+        new window.Swiper('.reviews-swiper', {
         loop: true,
         spaceBetween: 24,
         speed: 600,
@@ -75,26 +94,30 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       });
+      });
     }
 
     // 3. Fancybox v5 — інтерактивна галерея зарядних хабів (CSS Grid + Zoom + Fade)
-    if (typeof window.Fancybox !== 'undefined') {
-      window.Fancybox.bind('[data-fancybox="chargeua-gallery"]', {
-        Carousel: {
-          Transition: 'fade'
-        },
-        Images: {
-          Panzoom: {
-            maxScale: 3
+    if (document.querySelector('[data-fancybox="chargeua-gallery"]')) {
+      loadScriptOnce('https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js', () => {
+        if (typeof window.Fancybox === 'undefined') return;
+        window.Fancybox.bind('[data-fancybox="chargeua-gallery"]', {
+          Carousel: {
+            Transition: 'fade'
+          },
+          Images: {
+            Panzoom: {
+              maxScale: 3
+            }
+          },
+          Toolbar: {
+            display: {
+              left: ['infobar'],
+              middle: ['zoomIn', 'zoomOut', 'toggle1to1'],
+              right: ['slideshow', 'thumbs', 'close']
+            }
           }
-        },
-        Toolbar: {
-          display: {
-            left: ['infobar'],
-            middle: ['zoomIn', 'zoomOut', 'toggle1to1'],
-            right: ['slideshow', 'thumbs', 'close']
-          }
-        }
+        });
       });
     }
   }
