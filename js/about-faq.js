@@ -62,21 +62,21 @@
       trigger.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
       trigger.setAttribute('aria-controls', panelId);
 
-      const leftWrap = el('span', 'flex items-center gap-3');
+      const leftWrap = el('span', 'flex flex-col items-start gap-1.5 min-w-0');
       const catTag = el(
         'span',
-        'shrink-0 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-300',
+        'inline-block shrink-0 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-300',
         item.category
       );
-      const qText = el('span', 'text-sm sm:text-base', item.question);
+      const qText = el('span', 'text-sm sm:text-base leading-snug', item.question);
       leftWrap.appendChild(catTag);
       leftWrap.appendChild(qText);
 
       const chevron = el(
         'i',
         idx === 0
-          ? 'fa-solid fa-chevron-down text-xs text-slate-500 dark:text-slate-400 transition-transform rotate-180'
-          : 'fa-solid fa-chevron-down text-xs text-slate-500 dark:text-slate-400 transition-transform'
+          ? 'fa-solid fa-chevron-down shrink-0 text-xs text-slate-500 dark:text-slate-400 transition-transform rotate-180'
+          : 'fa-solid fa-chevron-down shrink-0 text-xs text-slate-500 dark:text-slate-400 transition-transform'
       );
       chevron.setAttribute('aria-hidden', 'true');
 
