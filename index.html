@@ -1449,6 +1449,53 @@
     html.dark #tariffs .hub-highlight td strong {
       color: #38BDF8 !important;
     }
+    html.dark .icon-circle {
+      background: rgba(56, 189, 248, 0.14) !important;
+      color: #38BDF8 !important;
+    }
+    html.dark .tag {
+      background: rgba(56, 189, 248, 0.14) !important;
+      color: #38BDF8 !important;
+    }
+    html.dark .status {
+      background: rgba(16, 185, 129, 0.18) !important;
+      color: #6EE7B7 !important;
+    }
+    html.dark .status--busy {
+      background: rgba(239, 68, 68, 0.2) !important;
+      color: #FCA5A5 !important;
+    }
+    html.dark .status--reserved {
+      background: rgba(245, 158, 11, 0.2) !important;
+      color: #FCD34D !important;
+    }
+    html.dark #filter-free-only.active {
+      background: rgba(16, 185, 129, 0.2) !important;
+      color: #6EE7B7 !important;
+      border-color: #10B981 !important;
+    }
+    html.dark .slider-arrow-btn,
+    html.dark .reviews-nav-btn {
+      background: #1E293B !important;
+      border-color: #334155 !important;
+      color: #F8FAFC !important;
+    }
+    html.dark .slider-arrow-btn:hover,
+    html.dark .reviews-nav-btn:hover {
+      background: #334155 !important;
+      border-color: #38BDF8 !important;
+      color: #38BDF8 !important;
+    }
+    @media (max-width: 640px) {
+      .map-city-tabs,
+      .map-filters-row {
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
+      }
+      .media-slide:not(.is-active) {
+        opacity: 0.35 !important;
+      }
+    }
     /* Off-screen rendering optimization to eliminate initial layout blocking */
     #stations, #benefits, #materials, #gallery, #reviews, #location, #tariffs, #feedback {
       content-visibility: auto;

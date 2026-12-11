@@ -19,7 +19,7 @@
 
     if (!grid || cards.length === 0) return;
 
-    const INITIAL_LIMIT = 3;
+    const INITIAL_LIMIT = 12;
     let isExpanded = false;
     let activeCity = 'all';
     let onlyFree = false;

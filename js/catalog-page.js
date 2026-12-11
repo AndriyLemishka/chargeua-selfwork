@@ -6,7 +6,6 @@
 (function () {
   'use strict';
 
-  const ROUTE_STORAGE_KEY = 'chargeua-route-stops';
   const DATA_URL = 'assets/data/data.json';
 
   function el(tag, className, text) {
@@ -14,25 +13,6 @@
     if (className) node.className = className;
     if (text !== undefined && text !== null) node.textContent = String(text);
     return node;
-  }
-
-  function loadStoredRouteIds() {
-    try {
-      const raw = window.localStorage.getItem(ROUTE_STORAGE_KEY);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function saveStoredRouteIds(ids) {
-    try {
-      window.localStorage.setItem(ROUTE_STORAGE_KEY, JSON.stringify(ids));
-    } catch (_) {
-      // Ігноруємо обмеження сховища
-    }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -78,14 +58,11 @@
     const rpOutTime = document.getElementById('rp-out-time');
     const rpOutStops = document.getElementById('rp-out-stops');
     const rpOutRange = document.getElementById('rp-out-range');
-    const rpStopsList = document.getElementById('rp-stops-list');
-    const rpClearStopsBtn = document.getElementById('rp-clear-stops');
 
     let allStations = [];
     let allTariffs = [];
     let costComparisonData = null;
     let costChartInstance = null;
-    let selectedRouteIds = loadStoredRouteIds();
     let liveEurRate = null;
     let liveSpotEurMwh = null;
     let liveTempC = null;
@@ -100,73 +77,6 @@
       onlyGen: false,
       sort: 'power-desc',
     };
-
-    function getSelectedStations() {
-      const map = new Map(allStations.map((s) => [s.id, s]));
-      return selectedRouteIds.map((id) => map.get(id)).filter(Boolean);
-    }
-
-    function toggleRouteStop(stationId) {
-      if (selectedRouteIds.includes(stationId)) {
-        selectedRouteIds = selectedRouteIds.filter((id) => id !== stationId);
-      } else {
-        if (selectedRouteIds.length >= 6) {
-          selectedRouteIds = [...selectedRouteIds.slice(1), stationId];
-        } else {
-          selectedRouteIds = [...selectedRouteIds, stationId];
-        }
-      }
-      saveStoredRouteIds(selectedRouteIds);
-      renderStations();
-      renderRouteStops();
-      recalculateRoute();
-    }
-
-    function renderRouteStops() {
-      if (!rpStopsList) return;
-      rpStopsList.textContent = '';
-
-      const stops = getSelectedStations();
-      if (stops.length === 0) {
-        const hint = el(
-          'p',
-          'text-xs text-slate-500 dark:text-slate-400 py-2',
-          'Зупинки ще не обрано — натисніть «+ У маршрут» на будь-якій станції каталогу, щоб порахувати її тариф та потужність.'
-        );
-        rpStopsList.appendChild(hint);
-        return;
-      }
-
-      stops.forEach((st) => {
-        const row = el(
-          'div',
-          'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs'
-        );
-
-        const info = el('div', 'min-w-0');
-        const nameEl = el('div', 'font-semibold text-slate-900 dark:text-white truncate', st.name);
-        const metaEl = el(
-          'div',
-          'text-slate-500 dark:text-slate-400',
-          `${st.city} • ${st.max_kw} кВт • ${st.price_kwh}`
-        );
-        info.appendChild(nameEl);
-        info.appendChild(metaEl);
-
-        const rmBtn = el(
-          'button',
-          'shrink-0 px-2.5 py-1.5 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 font-semibold transition-colors',
-          'Прибрати'
-        );
-        rmBtn.type = 'button';
-        rmBtn.setAttribute('aria-label', `Прибрати ${st.name} з маршруту`);
-        rmBtn.addEventListener('click', () => toggleRouteStop(st.id));
-
-        row.appendChild(info);
-        row.appendChild(rmBtn);
-        rpStopsList.appendChild(row);
-      });
-    }
 
     function showPlannerError(msg) {
       if (!rpError) return;
@@ -246,15 +156,8 @@
           ? 0
           : Math.max(1, Math.ceil((distance - currentRangeKm * 0.85) / safeLegKm));
 
-      const stops = getSelectedStations();
-      const avgPrice =
-        stops.length > 0
-          ? stops.reduce((acc, s) => acc + (s.price_num || 13.9), 0) / stops.length
-          : 13.9;
-      const avgPowerKw =
-        stops.length > 0
-          ? stops.reduce((acc, s) => acc + (s.max_kw || 120), 0) / stops.length
-          : 120;
+      const avgPrice = 13.9;
+      const avgPowerKw = 120;
 
       const isNight = Boolean(rpNight && rpNight.checked);
       const effectivePrice = isNight ? avgPrice * 0.75 : avgPrice;
@@ -267,7 +170,7 @@
       if (rpOutCost) rpOutCost.textContent = `${Math.round(totalCost).toLocaleString('uk-UA')} ₴`;
       if (rpOutTime) {
         if (chargeMinutes === 0) {
-          rpOutTime.textContent = '0 хв (доїдете без дозарядки)';
+          rpOutTime.textContent = '0 хв (без дозарядки)';
         } else if (chargeMinutes >= 60) {
           const h = Math.floor(chargeMinutes / 60);
           const m = chargeMinutes % 60;
@@ -279,8 +182,10 @@
       if (rpOutStops) {
         rpOutStops.textContent =
           recommendedStops === 0
-            ? '0 зупинок (запасу вистачає)'
-            : `${recommendedStops} зуп. (обрано: ${stops.length})`;
+            ? '0 зупинок'
+            : recommendedStops === 1
+              ? '1 зупинка'
+              : `${recommendedStops} зупинки`;
       }
       if (rpOutRange) {
         rpOutRange.textContent = `Поточний запас: ~${Math.round(currentRangeKm)} км • Тариф: ${effectivePrice.toFixed(2)} ₴/кВт·год (${Math.round(avgPowerKw)} кВт)`;
@@ -333,7 +238,6 @@
 
       items.forEach((st) => {
         const isFree = st.status === 'free';
-        const isInRoute = selectedRouteIds.includes(st.id);
 
         const card = el(
           'article',
@@ -437,24 +341,13 @@
         );
 
         const actions = el('div', 'flex items-center gap-2');
-        const routeBtn = el(
-          'button',
-          isInRoute
-            ? 'min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors'
-            : 'min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors',
-          isInRoute ? '✓ У маршруті' : '+ У маршрут'
-        );
-        routeBtn.type = 'button';
-        routeBtn.addEventListener('click', () => toggleRouteStop(st.id));
-
         const mapLink = el(
           'a',
-          'min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center transition-colors',
+          'min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white inline-flex items-center transition-colors',
           'На мапі'
         );
         mapLink.href = 'index.html#map';
 
-        actions.appendChild(routeBtn);
         actions.appendChild(mapLink);
         footer.appendChild(priceBox);
         footer.appendChild(actions);
@@ -648,7 +541,6 @@
 
         if (skeletonEl) skeletonEl.classList.add('hidden');
         renderStations();
-        renderRouteStops();
         recalculateRoute();
         renderTariffs(allTariffs);
         renderCostChart(costComparisonData);
@@ -949,15 +841,6 @@
 
     if (rpWeatherCity) {
       rpWeatherCity.addEventListener('change', fetchLiveWeather);
-    }
-    if (rpClearStopsBtn) {
-      rpClearStopsBtn.addEventListener('click', () => {
-        selectedRouteIds = [];
-        saveStoredRouteIds([]);
-        renderStations();
-        renderRouteStops();
-        recalculateRoute();
-      });
     }
 
     // Оновлення кольорів графіка Chart.js при зміні Dark/Light Mode
