@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (entries.some((e) => e.isIntersecting)) {
           qrIo.disconnect();
           const s = document.createElement('script');
-          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+          s.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
           s.defer = true;
           s.onload = () => {
             if (typeof window.QRCode !== 'undefined') {
