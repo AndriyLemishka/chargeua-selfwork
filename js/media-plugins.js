@@ -3,26 +3,33 @@
  * та оптимізації завантаження фонового відео (ЛР №12)
  */
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Typed.js — динамічний ефект друкування переваг у Hero-секції
-  const typedTarget = document.querySelector('#typed-text');
-  if (typedTarget && typeof window.Typed !== 'undefined') {
-    typedTarget.textContent = '';
-    new window.Typed('#typed-text', {
-      strings: [
-        'зарядка 10→80% за 20 хвилин на хабах DC 160 кВт.',
-        '480+ станцій по всій Україні зі статусом онлайн.',
-        'робота від генераторів та накопичувачів у блекаути.',
-        'нічний тариф Green Night — 8,90 ₴/кВт·год.'
-      ],
-      typeSpeed: 42,
-      backSpeed: 24,
-      backDelay: 2200,
-      startDelay: 300,
-      loop: true,
-      smartBackspace: true,
-      showCursor: true,
-      cursorChar: '|'
-    });
+  // 1. Typed.js — динамічний ефект друкування переваг у Hero-секції (не блокує TBT)
+  const initTyped = () => {
+    const typedTarget = document.querySelector('#typed-text');
+    if (typedTarget && typeof window.Typed !== 'undefined') {
+      typedTarget.textContent = '';
+      new window.Typed('#typed-text', {
+        strings: [
+          'зарядка 10→80% за 20 хвилин на хабах DC 160 кВт.',
+          '480+ станцій по всій Україні зі статусом онлайн.',
+          'робота від генераторів та накопичувачів у блекаути.',
+          'нічний тариф Green Night — 8,90 ₴/кВт·год.'
+        ],
+        typeSpeed: 42,
+        backSpeed: 24,
+        backDelay: 2200,
+        startDelay: 200,
+        loop: true,
+        smartBackspace: true,
+        showCursor: true,
+        cursorChar: '|'
+      });
+    }
+  };
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(initTyped, { timeout: 1000 });
+  } else {
+    setTimeout(initTyped, 200);
   }
 
   // 2. Swiper.js v11 та Fancybox v5 — відкладена ініціалізація для нижчих секцій (знижує TBT)
@@ -110,25 +117,33 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       initBelowFoldPlugins();
     }
+
+    const footerQrEl = document.getElementById('footer-qrcode');
+    if (footerQrEl) {
+      const qrIo = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          qrIo.disconnect();
+          const s = document.createElement('script');
+          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+          s.defer = true;
+          s.onload = () => {
+            if (typeof window.QRCode !== 'undefined') {
+              new window.QRCode(footerQrEl, {
+                text: window.location.href,
+                width: 82,
+                height: 82,
+                colorDark: '#0F172A',
+                colorLight: '#FFFFFF',
+                correctLevel: window.QRCode.CorrectLevel.H
+              });
+            }
+          };
+          document.body.appendChild(s);
+        }
+      }, { rootMargin: '400px 0px' });
+      qrIo.observe(footerQrEl);
+    }
   } else {
     initBelowFoldPlugins();
   }
-});
-
-// 4. Оптимізація LCP (ЛР №12): фонове відео в Hero завантажується лише на десктопі після першого рендера
-window.addEventListener('load', () => {
-  if (window.innerWidth < 1024) return;
-  const videoEl = document.getElementById('hero-bg-video');
-  const imgEl = document.getElementById('hero-bg-img');
-  if (!videoEl || !videoEl.dataset.src) return;
-  setTimeout(() => {
-    videoEl.src = videoEl.dataset.src;
-    videoEl.addEventListener('canplay', () => {
-      videoEl.style.display = 'block';
-      videoEl.classList.remove('hidden');
-      if (imgEl) imgEl.style.display = 'none';
-      videoEl.play().catch(() => {});
-    }, { once: true });
-    videoEl.load();
-  }, 800);
 });

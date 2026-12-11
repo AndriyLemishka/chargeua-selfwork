@@ -1486,6 +1486,10 @@
       border-color: #38BDF8 !important;
       color: #38BDF8 !important;
     }
+    html.dark .stations-catalog-footer {
+      background: linear-gradient(90deg, #1E293B 0%, #0F172A 100%) !important;
+      border-color: #334155 !important;
+    }
     @media (max-width: 640px) {
       .map-city-tabs,
       .map-filters-row {
@@ -1557,10 +1561,9 @@
 
     <!-- HERO СЕКЦІЯ (СТАТИЧНИЙ ФОН З МАКЕТА FIGMA) -->
     <section class="hero-sec" aria-labelledby="hero-title">
-      <!-- ВІДЕО В ПРАВОМУ КРИЛІ HERO (ЛІНИВЕ ЗАВАНТАЖЕННЯ НА ДЕСКТОПІ ДЛЯ LCP 90+ НА МОБІЛЬНОМУ) -->
+      <!-- ФІРМОВЕ ШІ-ЗОБРАЖЕННЯ HERO -->
       <div class="hero-video-right-wrap" aria-hidden="true">
-        <img src="assets/images/hero_bg.webp" alt="" width="1376" height="768" decoding="async" class="hero-video-right" id="hero-bg-img">
-        <video loop muted playsinline preload="none" data-src="assets/video/video_content.mp4" class="hero-video-right hidden" id="hero-bg-video" style="display:none;"></video>
+        <img src="assets/images/og-chargeua.jpg" alt="" width="1200" height="630" fetchpriority="high" decoding="async" class="hero-video-right" id="hero-bg-img">
         <div class="hero-video-fade"></div>
       </div>
       <div class="container hero-container">
@@ -2816,6 +2819,13 @@
               <li><span><i class="fa-brands fa-telegram" aria-hidden="true"></i>Telegram: @chargeua_support</span></li>
             </ul>
           </address>
+          <div style="margin-top:14px; display:flex; align-items:center; gap:12px;">
+            <div id="footer-qrcode" aria-label="QR-код мобільної версії ChargeUA" style="width:92px; height:92px; background:#FFFFFF; padding:5px; border-radius:10px; flex-shrink:0;"></div>
+            <div style="font-size:11.5px; color:#CBD5E1; line-height:1.4;">
+              <strong style="display:block; color:#FFFFFF; margin-bottom:2px;">Мобільна версія (QR)</strong>
+              <a href="https://andriylemishka.github.io/chargeua-selfwork/" style="color:#38BDF8; text-decoration:underline; word-break:break-all;">Відкрити на смартфоні</a>
+            </div>
+          </div>
         </section>
       </div>
       <p class="site-footer__copy">© 2026 ChargeUA. Усі права захищено. Студентський навчальний проєкт до лабораторних робіт з веброзробки (НУ «Львівська політехніка», кафедра САПР, студент Лемішка А.А., гр. ПП-24).</p>
