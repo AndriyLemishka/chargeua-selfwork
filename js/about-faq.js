@@ -62,12 +62,13 @@
       trigger.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
       trigger.setAttribute('aria-controls', panelId);
 
-      const leftWrap = el('span', 'flex flex-col items-start gap-1.5 min-w-0');
+      const leftWrap = el('span', 'flex items-center gap-3 min-w-0');
       const catTag = el(
         'span',
-        'inline-block shrink-0 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-300',
+        'inline-block shrink-0 px-2 py-1 rounded-md text-[11px] font-bold text-center bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-300',
         item.category
       );
+      catTag.style.minWidth = '96px';
       const qText = el('span', 'text-sm sm:text-base leading-snug', item.question);
       leftWrap.appendChild(catTag);
       leftWrap.appendChild(qText);
