@@ -118,31 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       initBelowFoldPlugins();
     }
 
-    const footerQrEl = document.getElementById('footer-qrcode');
-    if (footerQrEl) {
-      const qrIo = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          qrIo.disconnect();
-          const s = document.createElement('script');
-          s.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
-          s.defer = true;
-          s.onload = () => {
-            if (typeof window.QRCode !== 'undefined') {
-              new window.QRCode(footerQrEl, {
-                text: window.location.href,
-                width: 82,
-                height: 82,
-                colorDark: '#0F172A',
-                colorLight: '#FFFFFF',
-                correctLevel: window.QRCode.CorrectLevel.H
-              });
-            }
-          };
-          document.body.appendChild(s);
-        }
-      }, { rootMargin: '400px 0px' });
-      qrIo.observe(footerQrEl);
-    }
+    // QR-код у футері (#footer-qrcode) рендериться миттєво через локальний SVG assets/images/footer-qr.svg (0 зовнішніх запитів)
   } else {
     initBelowFoldPlugins();
   }
