@@ -12,7 +12,7 @@ html.dark .site-header .nav__link:hover,html.dark .site-header .nav__link[aria-c
 html.dark .burger-btn{border-color:#334155;color:#F8FAFC}
 html.dark .burger-btn:hover{background:#1E293B}
 @media (max-width:1160px){html.dark .site-header.nav-open .nav,html.dark .nav.is-open{background:#0B0F19 !important;border-top-color:#1E293B !important}html.dark .nav__link{background:#111827 !important;border-color:#1E293B !important;color:#F1F5F9 !important}html.dark .nav__link i{background:#1E293B !important;color:#38BDF8 !important}}
-.nav__link[aria-current="page"]{background:#EFF6FF;color:var(--color-primary);font-weight:700}
+.nav__link[aria-current="page"],.site-header .nav__link[aria-current="page"]{background:#EFF6FF !important;color:var(--color-primary) !important;font-weight:700 !important}
 .site-header{height:64px}
 .site-header__inner{height:100%;width:100%;max-width:1240px;margin-inline:auto;padding-inline:16px;gap:10px}
 .site-header .nav{min-width:0}
