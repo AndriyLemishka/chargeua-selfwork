@@ -13,6 +13,7 @@ html.dark .burger-btn{border-color:#334155;color:#F8FAFC}
 html.dark .burger-btn:hover{background:#1E293B}
 @media (max-width:1160px){html.dark .site-header.nav-open .nav,html.dark .nav.is-open{background:#0B0F19 !important;border-top-color:#1E293B !important}html.dark .nav__link{background:#111827 !important;border-color:#1E293B !important;color:#F1F5F9 !important}html.dark .nav__link i{background:#1E293B !important;color:#38BDF8 !important}}
 .fa-route::before{content:"\f4d7"}
+.fa-calculator::before{content:"\f1ec"}
 .fa-map-location-dot::before{content:"\f5a0"}
 .nav__link[aria-current="page"],.site-header .nav__link[aria-current="page"]{background:#EFF6FF !important;color:var(--color-primary) !important;font-weight:700 !important}
 html.dark .nav__link[aria-current="page"],html.dark .site-header .nav__link[aria-current="page"]{background:#1E293B !important;color:#38BDF8 !important}
